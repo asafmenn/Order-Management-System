@@ -1,4 +1,4 @@
-from oms_product.mongo import generate_random_alphanumeric_string
+from mongo import generate_random_alphanumeric_string
 from oms_product.api_implementation.utils import Utils
 from oms_product.logger import logger
 
