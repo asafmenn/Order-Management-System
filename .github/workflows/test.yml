@@ -76,7 +76,10 @@ jobs:
           git config user.name "asafmenn"
           git config user.email "asafmenn@gmail.com"
 
-      - name: Create tag
+      - name: Create and push tag
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v1.0.${{ github.run_number }}"
           git tag $TAG
+          git push https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }} $TAG
