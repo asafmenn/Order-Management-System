@@ -77,7 +77,7 @@ def get_all_orders():
     return [serialize_order(order) for order in orders]
 
 
-@app.get("/order/{order_id}", response_model=OrderResponse)
+@app.get("/orders/{order_id}", response_model=OrderResponse)
 def get_order(order_id: str):
     order = orders_collection.find_one({"_id": order_id})
     if not order:
@@ -93,7 +93,7 @@ def get_order(order_id: str):
 
     return order
 
-@app.post("/order")
+@app.post("/orders")
 def create_order(order: OrderCreate):
     total_price = sum(item.price * item.quantity for item in order.items)
     now = datetime.utcnow()
@@ -116,7 +116,7 @@ def create_order(order: OrderCreate):
 
     return order_doc
 
-@app.put("/order/{order_id}")
+@app.put("/orders/{order_id}")
 def update_order(order_id: str, update: OrderUpdate):
     existing_order = orders_collection.find_one({"_id": order_id})
     if not existing_order:
@@ -146,7 +146,7 @@ def update_order(order_id: str, update: OrderUpdate):
     return updated_order
 
 
-@app.delete("/order/{order_id}")
+@app.delete("/orders/{order_id}")
 def delete_order(order_id: str):
     result = orders_collection.delete_one({"_id": order_id})
 
