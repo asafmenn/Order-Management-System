@@ -33,21 +33,45 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
-          pip install pytest pytest-xdist
 
-      - name: Start FastAPI app
+      - name: Install Docker Compose
         run: |
-          docker-compose -f docker-compose.yml up -d fastapi
-          sleep 5  # wait for app to be ready
+          sudo curl -L "https://github.com/docker/compose/releases/download/v2.24.5/docker-compose-linux-x86_64" -o /usr/local/bin/docker-compose
+          sudo chmod +x /usr/local/bin/docker-compose
+          docker-compose version
 
-      - name: Run tests in parallel
-        run: pytest -n auto --junitxml=report.xml
+      - name: Build and start FastAPI + MongoDB
+        run: docker-compose -f docker-compose.yml up -d
 
-      - name: Upload test report
+      - name: Wait for FastAPI to be ready
+        run: |
+          echo "Waiting for FastAPI to respond..."
+          for i in {1..10}; do
+            if curl -s http://localhost:8000/docs > /dev/null; then
+              echo "FastAPI is up!"
+              break
+            fi
+            echo "Still waiting..."
+            sleep 3
+          done
+      - name: Run tests and generate report
+        run: |
+          pytest --html=report.html --self-contained-html
+
+      - name: Upload HTML report
         uses: actions/upload-artifact@v4
         with:
-          name: test-report
-          path: report.xml
+          name: pytest-html-report
+          path: report.html
+
+      - name: Upload test logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: reports/*.log
+
+      - name: Shut down containers
+        run: docker-compose down
 
   deploy:
     needs: test
