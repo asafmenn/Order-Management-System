@@ -84,3 +84,13 @@ def pytest_runtest_teardown(item, nextitem):
     # Flush logs after each test
     for handler in logger.handlers:
         handler.flush()
+
+
+def pytest_runtest_logreport(report):
+    if report.when == "call":
+        if report.passed:
+            logger.result("TEST PASSED")
+        elif report.failed:
+            logger.result("TEST FAILED")
+        elif report.skipped:
+            logger.result("TEST SKIPPED")

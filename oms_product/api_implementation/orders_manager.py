@@ -2,14 +2,12 @@ import random
 import requests_mock
 import requests
 from oms_product.api_calls.rest_calls import RestCalls
-
 from oms_product.logger import logger
 
-class Utils:
+class OrdersManager:
     def __init__(self):
        self.rest_calls = RestCalls()
 
-    BASE_URL = "http://127.0.0.1:8000"
 # Dummy data for list items
     list_of_items = [
         {"product_id": "p001", "name": "Laptop", "price": 1200, "quantity": 1},
@@ -38,7 +36,7 @@ class Utils:
         :param number_of_items: number of items to create
         :param quantity_for_item: number of items to purchase
          :return: list of random items """
-        listed_items = random.sample(Utils.list_of_items, number_of_items)
+        listed_items = random.sample(OrdersManager.list_of_items, number_of_items)
         if quantity_for_item:
             for product_item in listed_items:
                 product_item["quantity"] = quantity_for_item
@@ -48,11 +46,11 @@ class Utils:
     def get_random_user_name(self):
         """ This method returns a random username from the list of users
          :return: random username """
-        return random.choice(Utils.list_of_users)
+        return random.choice(OrdersManager.list_of_users)
 
     def post_new_order(self, user_name="", list_of_items=None, order_status="Pending"):
         """ This method posts a new order to a designated user
-        :param user_name: name of the user
+        :param user_name:
         :param list_of_items: list of items to purchase, if None - will generate a random order
         :param order_status: status of the order, by default will be set to 'Pending'
         :return: status, response, kwargs_created_order"""
@@ -63,16 +61,15 @@ class Utils:
             user_name = self.get_random_user_name()
             logger.info(f"User name: {user_name}")
         if not list_of_items:
-            list_of_items = self.create_random_list_of_items(random.randint(1, len(Utils.list_of_items)), quantity_for_item=random.randint(1, 3))
+            list_of_items = self.create_random_list_of_items(random.randint(1, len(OrdersManager.list_of_items)), quantity_for_item=random.randint(1, 3))
             logger.info(f"List of items: {list_of_items}")
-        json_body = Utils.create_order_json_body
+        json_body = OrdersManager.create_order_json_body
 
         json_body["user_id"] = user_name
         json_body["items"] = list_of_items
         json_body["status"] = order_status
 
-        post_url = f"{Utils.BASE_URL}/order"
-        response = self.rest_calls.post_order(post_url, json_body)
+        response = self.rest_calls.post_order(json_body)
         if response.ok:
             json_response = response.json()
             status = True
@@ -102,8 +99,7 @@ class Utils:
             if not value:
                 del json_body[key]
 
-        update_url = f"{Utils.BASE_URL}/order/{order_id}"
-        response = self.rest_calls.put_order(update_url, json_body)
+        response = self.rest_calls.put_order(order_id, json_body)
         if response.ok:
             status = True
             logger.info(f"Order created successfully: {response.text}")
@@ -131,8 +127,7 @@ class Utils:
         status = False
         kwargs_get_order = {}
 
-        get_order_url = f"{Utils.BASE_URL}/order/{order_id}"
-        response = self.rest_calls.get_order_by_id(get_order_url)
+        response = self.rest_calls.get_order_by_id(order_id)
         if response.ok:
             status = True
             logger.info(f"Order was found: {response.text}")
@@ -157,8 +152,7 @@ class Utils:
         response = None
         kwargs_get_all_orders = {}
 
-        get_all_url = f"{Utils.BASE_URL}/orders"
-        response = self.rest_calls.get_all_orders(get_all_url)
+        response = self.rest_calls.get_all_orders()
         if response.ok:
             json_response = response.json()
             status = True
@@ -178,8 +172,7 @@ class Utils:
         response = None
         kwargs_delete_order = {}
 
-        delete_url = f"{Utils.BASE_URL}/order/{order_id}"
-        response = self.rest_calls.delete_order(delete_url)
+        response = self.rest_calls.delete_order(order_id)
         if response.ok:
             status = True
             logger.info(f"Successfully deleted: {order_id} from the DB")
@@ -197,7 +190,7 @@ class Utils:
 
 class PaymentMocker:
     def __init__(self):
-        self.utils = Utils()
+        self.orders_manager = OrdersManager()
 
     def charge_payment(self, order_id, total_price):
         """ This method charges a payment for an order, The method will check if the order_id exists in the DB -
@@ -209,7 +202,7 @@ class PaymentMocker:
         logger.step("Validate if the order_id is valid")
         payment_result = None
         # Verifying if the order_id exists in the DB - we'll decline the transaction if not exist
-        status, response, kwargs_get = self.utils.get_order_by_order_id(order_id)
+        status, response, kwargs_get = self.orders_manager.get_order_by_order_id(order_id)
         if not status:
             logger.warning(f"Order id was not found in the DB: '{order_id}', Card will not be charged")
             success_payment = "declined"
