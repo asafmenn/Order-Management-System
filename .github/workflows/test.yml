@@ -65,7 +65,7 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    if: success()
+    if: github.ref == 'refs/heads/main' && success()
 
     steps:
       - name: Checkout code
