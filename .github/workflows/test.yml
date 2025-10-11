@@ -43,17 +43,6 @@ jobs:
       - name: Build and start FastAPI + MongoDB
         run: docker-compose -f docker-compose.yml up -d
 
-#      - name: Wait for FastAPI to be ready
-#        run: |
-#          echo "Waiting for FastAPI to respond..."
-#          for i in {1..10}; do
-#            if curl -s http://localhost:8000/docs > /dev/null; then
-#              echo "FastAPI is up!"
-#              break
-#            fi
-#            echo "Still waiting..."
-#            sleep 3
-#          done
       - name: Run tests and generate report
         run: |
           pytest --html=report.html --self-contained-html
@@ -80,8 +69,8 @@ jobs:
     steps:
       - name: Tag release
         run: |
-          git config user.name "CI Bot"
-          git config user.email "ci@example.com"
+          git config user.name "asafmenn"
+          git config user.email "asafmenn@gmail.com"
           git tag -a "v$(date +'%Y%m%d%H%M')" -m "Release from CI"
           git push origin --tags
 
