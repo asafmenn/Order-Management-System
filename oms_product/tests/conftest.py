@@ -9,7 +9,7 @@ from pytest_html import extras
 
 @pytest.fixture(scope="session", autouse=True)
 def start_server():
-    server_path = os.path.join(os.path.dirname(__file__), "..", "run_server.py")
+    server_path = os.path.join(os.path.dirname(__file__), "../..", "run_server.py")
     server_path = os.path.abspath(server_path)
 
     process = subprocess.Popen(["python", server_path])
