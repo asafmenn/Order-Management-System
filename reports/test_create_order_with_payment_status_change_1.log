@@ -1,0 +1,67 @@
+2025-10-11 11:50:38,160 [STEP] 
+------------------------------------------------------
+| Create a new order with random user name and items  |
+------------------------------------------------------
+2025-10-11 11:50:38,160 [INFO] User name: user7
+2025-10-11 11:50:38,160 [INFO] List of items: [{'product_id': 'p005', 'name': 'Laptop Charger', 'price': 80, 'quantity': 2}, {'product_id': 'p001', 'name': 'Laptop', 'price': 1200, 'quantity': 2}, {'product_id': 'p004', 'name': 'Headphones', 'price': 40, 'quantity': 2}, {'product_id': 'p008', 'name': 'HD Screen', 'price': 150, 'quantity': 2}, {'product_id': 'p002', 'name': 'Mouse', 'price': 25, 'quantity': 2}, {'product_id': 'p007', 'name': 'Docking Station', 'price': 200, 'quantity': 2}, {'product_id': 'p003', 'name': 'Keyboard', 'price': 50, 'quantity': 2}, {'product_id': 'p006', 'name': 'SD Card', 'price': 20, 'quantity': 2}]
+2025-10-11 11:50:38,161 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,162 [DEBUG] http://127.0.0.1:8000 "POST /order HTTP/1.1" 200 730
+2025-10-11 11:50:38,162 [INFO] Order created successfully: {"_id":"80pf1c9z1fyfrfttppiurosi","user_id":"user7","items":[{"product_id":"p005","name":"Laptop Charger","price":80.0,"quantity":2},{"product_id":"p001","name":"Laptop","price":1200.0,"quantity":2},{"product_id":"p004","name":"Headphones","price":40.0,"quantity":2},{"product_id":"p008","name":"HD Screen","price":150.0,"quantity":2},{"product_id":"p002","name":"Mouse","price":25.0,"quantity":2},{"product_id":"p007","name":"Docking Station","price":200.0,"quantity":2},{"product_id":"p003","name":"Keyboard","price":50.0,"quantity":2},{"product_id":"p006","name":"SD Card","price":20.0,"quantity":2}],"total_price":3530.0,"status":"Pending","created_at":"2025-10-11T08:50:38.161758Z","updated_at":"2025-10-11T08:50:38.161758Z"}
+2025-10-11 11:50:38,162 [STEP] 
+---------------------------------------------------
+| Verify the random order is created successfully  |
+---------------------------------------------------
+2025-10-11 11:50:38,163 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,165 [DEBUG] http://127.0.0.1:8000 "GET /order/80pf1c9z1fyfrfttppiurosi HTTP/1.1" 200 730
+2025-10-11 11:50:38,165 [INFO] Order was found: {"_id":"80pf1c9z1fyfrfttppiurosi","user_id":"user7","items":[{"product_id":"p005","name":"Laptop Charger","price":80.0,"quantity":2},{"product_id":"p001","name":"Laptop","price":1200.0,"quantity":2},{"product_id":"p004","name":"Headphones","price":40.0,"quantity":2},{"product_id":"p008","name":"HD Screen","price":150.0,"quantity":2},{"product_id":"p002","name":"Mouse","price":25.0,"quantity":2},{"product_id":"p007","name":"Docking Station","price":200.0,"quantity":2},{"product_id":"p003","name":"Keyboard","price":50.0,"quantity":2},{"product_id":"p006","name":"SD Card","price":20.0,"quantity":2}],"total_price":3530.0,"status":"Pending","created_at":"2025-10-11T08:50:38.161000Z","updated_at":"2025-10-11T08:50:38.161000Z"}
+2025-10-11 11:50:38,165 [STEP] 
+----------------------------------------------------------------------------------
+| Try to approve the order payment for non-existing order ID: nonExistingOrderId  |
+----------------------------------------------------------------------------------
+2025-10-11 11:50:38,165 [STEP] 
+----------------------------------------
+| Validate if the order_id is valid     |
+----------------------------------------
+2025-10-11 11:50:38,166 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,167 [DEBUG] http://127.0.0.1:8000 "GET /order/nonExistingOrderId HTTP/1.1" 404 52
+2025-10-11 11:50:38,167 [WARNING] Order id was not found in the DB: 'nonExistingOrderId'
+2025-10-11 11:50:38,167 [WARNING] Order id was not found in the DB: 'nonExistingOrderId', Card will not be charged
+2025-10-11 11:50:38,170 [DEBUG] POST https://oms-payment.com/charge 200
+2025-10-11 11:50:38,170 [STEP] 
+----------------------------------------------------------------
+| Modify the status of the order if the payment was successful  |
+----------------------------------------------------------------
+2025-10-11 11:50:38,170 [STEP] 
+-----------------------------------------------------------------------
+| Verify the order status wasn't changed as the card payment declined  |
+-----------------------------------------------------------------------
+2025-10-11 11:50:38,171 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,172 [DEBUG] http://127.0.0.1:8000 "GET /order/80pf1c9z1fyfrfttppiurosi HTTP/1.1" 200 730
+2025-10-11 11:50:38,172 [INFO] Order was found: {"_id":"80pf1c9z1fyfrfttppiurosi","user_id":"user7","items":[{"product_id":"p005","name":"Laptop Charger","price":80.0,"quantity":2},{"product_id":"p001","name":"Laptop","price":1200.0,"quantity":2},{"product_id":"p004","name":"Headphones","price":40.0,"quantity":2},{"product_id":"p008","name":"HD Screen","price":150.0,"quantity":2},{"product_id":"p002","name":"Mouse","price":25.0,"quantity":2},{"product_id":"p007","name":"Docking Station","price":200.0,"quantity":2},{"product_id":"p003","name":"Keyboard","price":50.0,"quantity":2},{"product_id":"p006","name":"SD Card","price":20.0,"quantity":2}],"total_price":3530.0,"status":"Pending","created_at":"2025-10-11T08:50:38.161000Z","updated_at":"2025-10-11T08:50:38.161000Z"}
+2025-10-11 11:50:38,172 [STEP] 
+--------------------------------------------------------------------
+| Approve the order payment for order ID: 80pf1c9z1fyfrfttppiurosi  |
+--------------------------------------------------------------------
+2025-10-11 11:50:38,173 [STEP] 
+----------------------------------------
+| Validate if the order_id is valid     |
+----------------------------------------
+2025-10-11 11:50:38,173 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,175 [DEBUG] http://127.0.0.1:8000 "GET /order/80pf1c9z1fyfrfttppiurosi HTTP/1.1" 200 730
+2025-10-11 11:50:38,175 [INFO] Order was found: {"_id":"80pf1c9z1fyfrfttppiurosi","user_id":"user7","items":[{"product_id":"p005","name":"Laptop Charger","price":80.0,"quantity":2},{"product_id":"p001","name":"Laptop","price":1200.0,"quantity":2},{"product_id":"p004","name":"Headphones","price":40.0,"quantity":2},{"product_id":"p008","name":"HD Screen","price":150.0,"quantity":2},{"product_id":"p002","name":"Mouse","price":25.0,"quantity":2},{"product_id":"p007","name":"Docking Station","price":200.0,"quantity":2},{"product_id":"p003","name":"Keyboard","price":50.0,"quantity":2},{"product_id":"p006","name":"SD Card","price":20.0,"quantity":2}],"total_price":3530.0,"status":"Pending","created_at":"2025-10-11T08:50:38.161000Z","updated_at":"2025-10-11T08:50:38.161000Z"}
+2025-10-11 11:50:38,175 [INFO] Order id was found in the DB: '80pf1c9z1fyfrfttppiurosi', Card will be charged
+2025-10-11 11:50:38,177 [DEBUG] POST https://oms-payment.com/charge 200
+2025-10-11 11:50:38,177 [STEP] 
+----------------------------------------------------------------
+| Modify the status of the order if the payment was successful  |
+----------------------------------------------------------------
+2025-10-11 11:50:38,178 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,180 [DEBUG] http://127.0.0.1:8000 "PUT /order/80pf1c9z1fyfrfttppiurosi HTTP/1.1" 200 732
+2025-10-11 11:50:38,181 [INFO] Order created successfully: {"_id":"80pf1c9z1fyfrfttppiurosi","user_id":"user7","items":[{"product_id":"p005","name":"Laptop Charger","price":80.0,"quantity":2},{"product_id":"p001","name":"Laptop","price":1200.0,"quantity":2},{"product_id":"p004","name":"Headphones","price":40.0,"quantity":2},{"product_id":"p008","name":"HD Screen","price":150.0,"quantity":2},{"product_id":"p002","name":"Mouse","price":25.0,"quantity":2},{"product_id":"p007","name":"Docking Station","price":200.0,"quantity":2},{"product_id":"p003","name":"Keyboard","price":50.0,"quantity":2},{"product_id":"p006","name":"SD Card","price":20.0,"quantity":2}],"total_price":3530.0,"status":"Confirmed","created_at":"2025-10-11T08:50:38.161000Z","updated_at":"2025-10-11T08:50:38.179000Z"}
+2025-10-11 11:50:38,181 [STEP] 
+-------------------------------------------------------
+| Verify the status of the order changed successfully  |
+-------------------------------------------------------
+2025-10-11 11:50:38,181 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,183 [DEBUG] http://127.0.0.1:8000 "GET /order/80pf1c9z1fyfrfttppiurosi HTTP/1.1" 200 732
+2025-10-11 11:50:38,183 [INFO] Order was found: {"_id":"80pf1c9z1fyfrfttppiurosi","user_id":"user7","items":[{"product_id":"p005","name":"Laptop Charger","price":80.0,"quantity":2},{"product_id":"p001","name":"Laptop","price":1200.0,"quantity":2},{"product_id":"p004","name":"Headphones","price":40.0,"quantity":2},{"product_id":"p008","name":"HD Screen","price":150.0,"quantity":2},{"product_id":"p002","name":"Mouse","price":25.0,"quantity":2},{"product_id":"p007","name":"Docking Station","price":200.0,"quantity":2},{"product_id":"p003","name":"Keyboard","price":50.0,"quantity":2},{"product_id":"p006","name":"SD Card","price":20.0,"quantity":2}],"total_price":3530.0,"status":"Confirmed","created_at":"2025-10-11T08:50:38.161000Z","updated_at":"2025-10-11T08:50:38.179000Z"}

@@ -1,0 +1,18 @@
+2025-10-11 11:50:38,214 [STEP] 
+----------------------------------------
+| Get all the orders from the DB        |
+----------------------------------------
+2025-10-11 11:50:38,215 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,229 [DEBUG] http://127.0.0.1:8000 "GET /orders HTTP/1.1" 200 104279
+2025-10-11 11:50:38,230 [INFO] Successfully found: 263 orders in DB
+2025-10-11 11:50:38,230 [STEP] 
+--------------------------------------------------------------
+| Verify the generated random order doesn't appear in the DB  |
+--------------------------------------------------------------
+2025-10-11 11:50:38,230 [STEP] 
+--------------------------------------------------
+| Try to get order details from DB by invalid id  |
+--------------------------------------------------
+2025-10-11 11:50:38,231 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,232 [DEBUG] http://127.0.0.1:8000 "GET /order/8ox7jvz2nbx53h65bm8jdahk HTTP/1.1" 404 58
+2025-10-11 11:50:38,232 [WARNING] Order id was not found in the DB: '8ox7jvz2nbx53h65bm8jdahk'

@@ -1,0 +1,42 @@
+2025-10-11 11:50:38,075 [STEP] 
+----------------------------------------
+| Random generated user: 'user41922'    |
+----------------------------------------
+2025-10-11 11:50:38,076 [STEP] 
+------------------------------------------------------
+| Create a new order with random user name and items  |
+------------------------------------------------------
+2025-10-11 11:50:38,077 [INFO] User name: user5
+2025-10-11 11:50:38,077 [INFO] List of items: [{'product_id': 'p001', 'name': 'Laptop', 'price': 1200, 'quantity': 1}, {'product_id': 'p008', 'name': 'HD Screen', 'price': 150, 'quantity': 1}, {'product_id': 'p007', 'name': 'Docking Station', 'price': 200, 'quantity': 1}, {'product_id': 'p006', 'name': 'SD Card', 'price': 20, 'quantity': 1}, {'product_id': 'p005', 'name': 'Laptop Charger', 'price': 80, 'quantity': 1}, {'product_id': 'p003', 'name': 'Keyboard', 'price': 50, 'quantity': 1}, {'product_id': 'p004', 'name': 'Headphones', 'price': 40, 'quantity': 1}, {'product_id': 'p002', 'name': 'Mouse', 'price': 25, 'quantity': 1}]
+2025-10-11 11:50:38,094 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,109 [DEBUG] http://127.0.0.1:8000 "POST /order HTTP/1.1" 200 730
+2025-10-11 11:50:38,110 [INFO] Order created successfully: {"_id":"tck55kuvqi9lhbzpaeoszetz","user_id":"user5","items":[{"product_id":"p001","name":"Laptop","price":1200.0,"quantity":1},{"product_id":"p008","name":"HD Screen","price":150.0,"quantity":1},{"product_id":"p007","name":"Docking Station","price":200.0,"quantity":1},{"product_id":"p006","name":"SD Card","price":20.0,"quantity":1},{"product_id":"p005","name":"Laptop Charger","price":80.0,"quantity":1},{"product_id":"p003","name":"Keyboard","price":50.0,"quantity":1},{"product_id":"p004","name":"Headphones","price":40.0,"quantity":1},{"product_id":"p002","name":"Mouse","price":25.0,"quantity":1}],"total_price":1765.0,"status":"Pending","created_at":"2025-10-11T08:50:38.104698Z","updated_at":"2025-10-11T08:50:38.104698Z"}
+2025-10-11 11:50:38,110 [STEP] 
+---------------------------------------------------
+| Verify the random order is created successfully  |
+---------------------------------------------------
+2025-10-11 11:50:38,111 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,115 [DEBUG] http://127.0.0.1:8000 "GET /order/tck55kuvqi9lhbzpaeoszetz HTTP/1.1" 200 730
+2025-10-11 11:50:38,116 [INFO] Order was found: {"_id":"tck55kuvqi9lhbzpaeoszetz","user_id":"user5","items":[{"product_id":"p001","name":"Laptop","price":1200.0,"quantity":1},{"product_id":"p008","name":"HD Screen","price":150.0,"quantity":1},{"product_id":"p007","name":"Docking Station","price":200.0,"quantity":1},{"product_id":"p006","name":"SD Card","price":20.0,"quantity":1},{"product_id":"p005","name":"Laptop Charger","price":80.0,"quantity":1},{"product_id":"p003","name":"Keyboard","price":50.0,"quantity":1},{"product_id":"p004","name":"Headphones","price":40.0,"quantity":1},{"product_id":"p002","name":"Mouse","price":25.0,"quantity":1}],"total_price":1765.0,"status":"Pending","created_at":"2025-10-11T08:50:38.104000Z","updated_at":"2025-10-11T08:50:38.104000Z"}
+2025-10-11 11:50:38,116 [STEP] 
+-------------------------------------------------------------------------------------
+| Verify the id, user name, items and status is correct from the post and get calls  |
+-------------------------------------------------------------------------------------
+2025-10-11 11:50:38,116 [STEP] 
+-----------------------------------------------
+| Create another order with a user: user41922  |
+-----------------------------------------------
+2025-10-11 11:50:38,118 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,122 [DEBUG] http://127.0.0.1:8000 "POST /order HTTP/1.1" 200 321
+2025-10-11 11:50:38,122 [INFO] Order created successfully: {"_id":"qwwei2ow8jtq074d1vagt3a8","user_id":"user41922","items":[{"product_id":"p001","name":"Laptop","price":1200.0,"quantity":1},{"product_id":"p002","name":"Mouse","price":25.0,"quantity":2}],"total_price":1250.0,"status":"Pending","created_at":"2025-10-11T08:50:38.120486Z","updated_at":"2025-10-11T08:50:38.120486Z"}
+2025-10-11 11:50:38,122 [STEP] 
+-------------------------------------------------
+| Verify the 2nd order was created successfully  |
+-------------------------------------------------
+2025-10-11 11:50:38,123 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,126 [DEBUG] http://127.0.0.1:8000 "GET /order/qwwei2ow8jtq074d1vagt3a8 HTTP/1.1" 200 321
+2025-10-11 11:50:38,126 [INFO] Order was found: {"_id":"qwwei2ow8jtq074d1vagt3a8","user_id":"user41922","items":[{"product_id":"p001","name":"Laptop","price":1200.0,"quantity":1},{"product_id":"p002","name":"Mouse","price":25.0,"quantity":2}],"total_price":1250.0,"status":"Pending","created_at":"2025-10-11T08:50:38.120000Z","updated_at":"2025-10-11T08:50:38.120000Z"}
+2025-10-11 11:50:38,126 [STEP] 
+-------------------------------------------------------------------------------------
+| Verify the id, user name, items and status is correct from the post and get calls  |
+-------------------------------------------------------------------------------------

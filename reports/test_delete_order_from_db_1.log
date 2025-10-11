@@ -1,0 +1,32 @@
+2025-10-11 11:50:38,185 [STEP] 
+------------------------------------------
+| Get all the orders details from the DB  |
+------------------------------------------
+2025-10-11 11:50:38,186 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,204 [DEBUG] http://127.0.0.1:8000 "GET /orders HTTP/1.1" 200 104601
+2025-10-11 11:50:38,206 [INFO] Successfully found: 264 orders in DB
+2025-10-11 11:50:38,206 [STEP] 
+----------------------------------------
+| Choose a random order id to delete    |
+----------------------------------------
+2025-10-11 11:50:38,206 [STEP] 
+---------------------------------------------------
+| Delete the random order from DB by its order id  |
+---------------------------------------------------
+2025-10-11 11:50:38,207 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,208 [DEBUG] http://127.0.0.1:8000 "DELETE /order/8snkz1zcalv1o7gx02y2yolh HTTP/1.1" 200 66
+2025-10-11 11:50:38,208 [INFO] Successfully deleted: 8snkz1zcalv1o7gx02y2yolh from the DB
+2025-10-11 11:50:38,209 [STEP] 
+------------------------------------------------------------------------
+| Validation: verify the deleted order doesn't exist in the DB anymore  |
+------------------------------------------------------------------------
+2025-10-11 11:50:38,209 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,211 [DEBUG] http://127.0.0.1:8000 "GET /order/8snkz1zcalv1o7gx02y2yolh HTTP/1.1" 404 58
+2025-10-11 11:50:38,211 [WARNING] Order id was not found in the DB: '8snkz1zcalv1o7gx02y2yolh'
+2025-10-11 11:50:38,211 [STEP] 
+--------------------------------------------------------------
+| Validation: Try to delete the same order again from the DB  |
+--------------------------------------------------------------
+2025-10-11 11:50:38,212 [DEBUG] Starting new HTTP connection (1): 127.0.0.1:8000
+2025-10-11 11:50:38,213 [DEBUG] http://127.0.0.1:8000 "DELETE /order/8snkz1zcalv1o7gx02y2yolh HTTP/1.1" 404 52
+2025-10-11 11:50:38,213 [WARNING] Order id was not found in the DB: '8snkz1zcalv1o7gx02y2yolh'

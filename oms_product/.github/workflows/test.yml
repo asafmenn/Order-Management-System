@@ -1,0 +1,63 @@
+name: API Test Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:6
+        ports: [27017:27017]
+        options: >-
+          --health-cmd="mongosh --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest pytest-xdist
+
+      - name: Start FastAPI app
+        run: |
+          docker-compose -f docker-compose.yml up -d fastapi
+          sleep 5  # wait for app to be ready
+
+      - name: Run tests in parallel
+        run: pytest -n auto --junitxml=report.xml
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: report.xml
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && success()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tag release
+        run: |
+          git config user.name "CI Bot"
+          git config user.email "ci@example.com"
+          git tag -a "v$(date +'%Y%m%d%H%M')" -m "Release from CI"
+          git push origin --tags
+
