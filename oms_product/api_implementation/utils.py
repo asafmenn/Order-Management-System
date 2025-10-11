@@ -10,7 +10,7 @@ class Utils:
        self.rest_calls = RestCalls()
 
     BASE_URL = "http://127.0.0.1:8000"
-
+# Dummy data for list items
     list_of_items = [
         {"product_id": "p001", "name": "Laptop", "price": 1200, "quantity": 1},
         {"product_id": "p002", "name": "Mouse", "price": 25, "quantity": 1},
@@ -21,10 +21,10 @@ class Utils:
         {"product_id": "p007", "name": "Docking Station", "price": 200, "quantity": 1},
         {"product_id": "p008", "name": "HD Screen", "price": 150, "quantity": 1}
     ]
-
+# Mocking approved users
     list_of_users = [
         "user1", "user2", "user3", "user4", "user5", "user6", "user7", "user8",
-        "rafa", "federer", "Alcaraz", "Rodic", "Andy_Mary"
+        "Rafa", "Federer", "Alcaraz", "Rodic", "Andy_Mary"
     ]
 
     create_order_json_body = {
@@ -34,6 +34,10 @@ class Utils:
     }
 
     def create_random_list_of_items(self, number_of_items, quantity_for_item=1):
+        """ This method creates a list of random items and quantity
+        :param number_of_items: number of items to create
+        :param quantity_for_item: number of items to purchase
+         :return: list of random items """
         listed_items = random.sample(Utils.list_of_items, number_of_items)
         if quantity_for_item:
             for product_item in listed_items:
@@ -42,9 +46,16 @@ class Utils:
         return listed_items
 
     def get_random_user_name(self):
+        """ This method returns a random username from the list of users
+         :return: random username """
         return random.choice(Utils.list_of_users)
 
     def post_new_order(self, user_name="", list_of_items=None, order_status="Pending"):
+        """ This method posts a new order to a designated user
+        :param user_name: name of the user
+        :param list_of_items: list of items to purchase, if None - will generate a random order
+        :param order_status: status of the order, by default will be set to 'Pending'
+        :return: status, response, kwargs_created_order"""
         status = False
         kwargs_new_order = {}
 
@@ -73,6 +84,11 @@ class Utils:
             return status, response, kwargs_new_order
 
     def update_order_details_by_id(self, order_id, updated_dict):
+        """ This method updates the details of a specific order
+        :param order_id: id of the order to update
+        :param updated_dict: updated details of the order.
+                             can hold the modified items (list), status, user_id
+        :return: status, response, kwargs_updated_order"""
         status = False
         kwargs_modified_order = {}
 
@@ -109,6 +125,9 @@ class Utils:
             return status, response, kwargs_modified_order
 
     def get_order_by_order_id(self, order_id):
+        """ This method returns the details of a specific order by its id
+        :param order_id: id of the order
+        :return: status, response, kwargs_get_order"""
         status = False
         kwargs_get_order = {}
 
@@ -131,6 +150,9 @@ class Utils:
 
 
     def get_all_orders_in_db(self):
+        """ This method returns a list of all orders in the DB
+        :return: status, response, kwargs_all_orders
+        * FOR INTERNAL USE - DEBUGGING AND VALIDATIONS * """
         status = False
         response = None
         kwargs_get_all_orders = {}
@@ -149,6 +171,9 @@ class Utils:
 
 
     def delete_order_from_db(self, order_id):
+        """ This method deletes a specific order from DB by its order id
+        :param order_id: id of the order to delete
+        :return: status, response, kwargs_delete_order """
         status = False
         response = None
         kwargs_delete_order = {}
@@ -175,7 +200,14 @@ class PaymentMocker:
         self.utils = Utils()
 
     def charge_payment(self, order_id, total_price):
+        """ This method charges a payment for an order, The method will check if the order_id exists in the DB -
+         if so will charge the payment else will decline
+         :param order_id: id of the order to charge
+         :param total_price: total price of the order to charge
+         :return: payment_result - None - for a decline transaction, else transaction successful
+         """
         logger.step("Validate if the order_id is valid")
+        payment_result = None
         # Verifying if the order_id exists in the DB - we'll decline the transaction if not exist
         status, response, kwargs_get = self.utils.get_order_by_order_id(order_id)
         if not status:
@@ -189,7 +221,7 @@ class PaymentMocker:
             # Dummy URL to simulate the payment process
             mocker.post("https://oms-payment.com/charge", json={
                 "status": success_payment,
-                "transaction_id": f"tx{random.randint(100, 1000)}",
+                "transaction_id": f"tx{random.randint(100, 1000)}",   # Generate random transaction no.
             })
 
             # Simulate calling the payment service by its order_id and total price
@@ -203,6 +235,7 @@ class PaymentMocker:
                 return payment_result
             else:
                 logger.error(f"Failed to charge payment: {payment_response.text}")
+                return payment_result
 
 
 
