@@ -1,3 +1,4 @@
+import datetime
 import os
 import subprocess
 import time
@@ -23,19 +24,13 @@ def start_server():
 LOG_DIR = "reports"
 os.makedirs(LOG_DIR, exist_ok=True)
 
-# Track how many times each test name has been used
-test_log_counter = {}
-
 @pytest.fixture(autouse=True)
 def per_test_logger(request):
     test_name = request.node.name
 
-    # Increment counter for this test name
-    count = test_log_counter.get(test_name, 0) + 1
-    test_log_counter[test_name] = count
 
     # Create unique filename
-    log_file = os.path.join(LOG_DIR, f"{test_name}_{count}.log")
+    log_file = os.path.join(LOG_DIR, f"{test_name}_{datetime.datetime.utcnow()}.log")
 
     # Reset logging
     logger = logging.getLogger()
@@ -53,10 +48,6 @@ def per_test_logger(request):
 
     yield
 
-    for handler in logger.handlers:
-        handler.flush()
-        handler.close()
-    logger.handlers.clear()
 
 def pytest_runtest_makereport(item, call):
     report = pytest.TestReport.from_item_and_call(item, call)
