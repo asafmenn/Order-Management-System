@@ -35,7 +35,7 @@ class RestCalls:
         :param order_id: id of the order
         :param updated_order: object that holds the changes of the order
         :return response """
-        update_order_url = f"{RestCalls.BASE_URL}/orders/{order_id}"
+        update_order_url = f"{RestCalls.BASE_URL}/orders123/{order_id}"
         response = requests.put(update_order_url, json=updated_order)
         return response
 
