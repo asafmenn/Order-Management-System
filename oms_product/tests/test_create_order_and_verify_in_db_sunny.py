@@ -2,7 +2,7 @@ import random
 import pytest
 import string
 from oms_product.logger import logger
-from oms_product.api_implementation.utils import Utils
+from oms_product.api_implementation.orders_manager import OrdersManager
 
 @pytest.mark.parametrize("order_status", [
     "Pending",
@@ -30,7 +30,7 @@ def test_create_order_and_verify_in_db_sunny(order_status):
     """
 
     ## INIT ##
-    utils = Utils()
+    orders_manager = OrdersManager()
     # Generates a random user with 5 additional digits
     user_name = "user" + ''.join(random.choice(string.digits) for _ in range(5))
 
@@ -41,13 +41,13 @@ def test_create_order_and_verify_in_db_sunny(order_status):
     #############################################################
     logger.step("Create a new order with random user name and items")
     #############################################################
-    status, resp, kwargs_create_1 = utils.post_new_order(order_status=order_status)
+    status, resp, kwargs_create_1 = orders_manager.post_new_order(order_status=order_status)
     assert status, logger.error(f"Order failed with error: {resp.text}")
 
     #############################################################
     logger.step("Verify the random order is created successfully")
     #############################################################
-    status, resp, kwargs_get_order_1 = utils.get_order_by_order_id(kwargs_create_1["_id"])
+    status, resp, kwargs_get_order_1 = orders_manager.get_order_by_order_id(kwargs_create_1["_id"])
     assert status, logger.error(f"Order was located successfully in the DB")
 
     #############################################################
@@ -66,7 +66,7 @@ def test_create_order_and_verify_in_db_sunny(order_status):
         {"product_id": "p002", "name": "Mouse", "price": 25, "quantity": 2}
                   ]
 
-    status, resp, kwargs_create_order_2 = utils.post_new_order(user_name=user_name,
+    status, resp, kwargs_create_order_2 = orders_manager.post_new_order(user_name=user_name,
                                                                list_of_items=user_items,
                                                                order_status=order_status)
     assert status, logger.error(f"Order failed with error: {resp.text}")
@@ -74,7 +74,7 @@ def test_create_order_and_verify_in_db_sunny(order_status):
     #############################################################
     logger.step("Verify the 2nd order was created successfully")
     #############################################################
-    status, resp, kwargs_get_order_2 = utils.get_order_by_order_id(kwargs_create_order_2["_id"])
+    status, resp, kwargs_get_order_2 = orders_manager.get_order_by_order_id(kwargs_create_order_2["_id"])
     assert status, logger.error(f"Order was located successfully in the DB")
 
     #############################################################

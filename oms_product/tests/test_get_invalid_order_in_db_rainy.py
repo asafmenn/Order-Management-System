@@ -1,5 +1,5 @@
 from mongo import generate_random_alphanumeric_string
-from oms_product.api_implementation.utils import Utils
+from oms_product.api_implementation.orders_manager import OrdersManager
 from oms_product.logger import logger
 
 def test_get_invalid_order_in_db_rainy():
@@ -14,14 +14,14 @@ def test_get_invalid_order_in_db_rainy():
     """
 
     ## INIT ##
-    utils = Utils()
+    orders_manager = OrdersManager()
     # Generates a random user with 5 additional digits
     random_invalid_id = generate_random_alphanumeric_string(24)
 
     #############################################################
     logger.step("Get all the orders from the DB")
     #############################################################
-    status, resp, kwargs_get_orders = utils.get_all_orders_in_db()
+    status, resp, kwargs_get_orders = orders_manager.get_all_orders_in_db()
     assert status, logger.error(f"Failed to get orders from the DB")
 
     #############################################################
@@ -34,6 +34,6 @@ def test_get_invalid_order_in_db_rainy():
     #############################################################
     logger.step("Try to get order details from DB by invalid id")
     #############################################################
-    status, resp, kwargs_get_invalid_order = utils.get_order_by_order_id(random_invalid_id)
+    status, resp, kwargs_get_invalid_order = orders_manager.get_order_by_order_id(random_invalid_id)
     assert not status, logger.error(f"Order was located in the DB even though the id is not the DB")
     assert resp.status_code == 404, logger.error("Expected 404 but got {}".format(resp.status_code))
