@@ -30,7 +30,8 @@ def per_test_logger(request):
 
 
     # Create unique filename
-    log_file = os.path.join(LOG_DIR, f"{test_name}_{datetime.datetime.utcnow()}.log")
+    # Replacing the colon (:) to prevent errors in GitHub Actions
+    log_file = os.path.join(LOG_DIR, f"{test_name}_{datetime.datetime.utcnow()}.log").replace(':', '-')
 
     # Reset logging
     logger = logging.getLogger()
