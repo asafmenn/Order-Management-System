@@ -10,7 +10,7 @@ services:
     depends_on:
       - mongo
     environment:
-      - MONGO_URI=mongodb://mongo:27017/testdb
+      - MONGO_URI=mongodb://mongo:27017/shop_db
 
   mongo:
     image: mongo:6

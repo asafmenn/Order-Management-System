@@ -1,3 +1,4 @@
+import os
 import random
 import string
 from pydantic import BaseModel, Field
@@ -17,7 +18,7 @@ def generate_random_alphanumeric_string(length):
     return random_string
 
 
-client = MongoClient("mongodb://localhost:27017")
+client = MongoClient(os.getenv("MONGO_URI", "mongodb://localhost:27017"))
 db = client["shop_db"]
 orders_collection = db["orders"]
 
